@@ -91,20 +91,19 @@ function animateFallbackCounter(el) {
     requestAnimationFrame(animate);
 }
 
-function plain() {
+function plain(){
     root.classList.remove('js');
 
     var counters = $$('[data-count]');
 
-    // Respect reduced-motion accessibility settings
-    if (reduce) {
-        counters.forEach(function(el) {
+    if(reduce){
+        counters.forEach(function(el){
             el.textContent = el.getAttribute('data-count');
         });
         return;
     }
 
-    counters.forEach(animateFallbackCounter);
+    countUp(counters);
 }
 
   if(!window.gsap||!window.ScrollTrigger||reduce){ plain(); return; }
@@ -161,12 +160,53 @@ function plain() {
     el.innerHTML=out;
     return $$('.w>span',el);
   }
-  function countUp(els){
+ 
+function countUp(els){
+
     els.forEach(function(el){
-      var o={v:0},end=+el.getAttribute('data-count');
-      gsap.to(o,{v:end,duration:2,ease:'power3.out',onUpdate:function(){el.textContent=Math.round(o.v)}});
+
+        // Prevent duplicate animations
+        if(el.dataset.countStarted === 'true') return;
+
+        el.dataset.countStarted = 'true';
+
+        var end = Number(el.getAttribute('data-count'));
+        var duration = 2200;
+        var startTime = null;
+
+        el.textContent = '0';
+
+        function updateCounter(timestamp){
+
+            if(startTime === null){
+                startTime = timestamp;
+            }
+
+            var progress = Math.min(
+                (timestamp - startTime) / duration,
+                1
+            );
+
+            // Smooth ease-out
+            var eased = 1 - Math.pow(1 - progress, 4);
+
+            var current = Math.floor(end * eased);
+
+            el.textContent = current;
+
+            if(progress < 1){
+                requestAnimationFrame(updateCounter);
+            } else {
+                el.textContent = end;
+            }
+        }
+
+        requestAnimationFrame(updateCounter);
+
     });
-  }
+
+}
+
 
   /* ---------- Hero intro ---------- */
   var heroItems=$$('.hero .eyebrow, .hero .lead, .hero-cta, .hero .stats, .phero .eyebrow, .phero .lead, .phero .hero-cta, .phero .mini-stats, .crumbs');
