@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native vs Cross-Platform: Which Mobile Approach Wins? | Herambix</title>
+<meta name="description" content="Both approaches ship great apps. The right one depends on performance needs, budget and timeline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236d28d9'/%3E%3Cpath d='M22 14v36M42 14v36M22 36c9 7 11-14 20-6' stroke='white' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="blog">
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="cur"></div><div class="cur-f"></div>
+<div class="curtain"></div>
+<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+    <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="lg3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f0abfc"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 0) skewX(-6)">
+      <rect x="8" y="7" width="19" height="50" rx="9.5" stroke="url(#lg)" stroke-width="7"/>
+      <rect x="36" y="7" width="19" height="50" rx="9.5" stroke="url(#lg2)" stroke-width="7"/>
+      <path d="M20 42C28 46 30 24 44 22" stroke="url(#lg3)" stroke-width="7"/>
+    </g>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.6 3.5 5.7"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/><path d="m10 9 1.5 1.5L14.5 7.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h2M14 15h2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6M7 15l1.5 6h3L10 16"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 4-2 6 2 0 5-.5 6-2M14 4c3-2 6-2 7-1 1 1 1 4-1 7l-7 7-5-5z"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="M9 11 5 10l2-3 4 .5M13 15l1 4 3-2-.5-4"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M6.5 20c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5M1.5 17c.3-2.2 1.6-3.5 3.5-3.5M22.5 17c-.3-2.2-1.6-3.5-3.5-3.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12 2.4 2.4 4-4.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5A.5.5 0 0 1 12.5 7H15z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 12v8h14v-8"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M9 8h6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+</svg>
+<header id="header">
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><svg><use href="#logo"/></svg>HERAMBIX</a>
+    <nav class="menu" id="menu">
+      <a href="index.html">Home</a>
+      <div class="has-dd">
+        <a href="index.html#services">Services <svg class="i" width="14" height="14"><use href="#i-chev"/></svg></a>
+        <div class="dd"><a href="web-applications.html">Web Applications</a><a href="mobile-applications.html">Mobile Applications</a><a href="digital-marketing.html">Digital Marketing</a><a href="ui-ux-design.html">UI/UX Design</a><a href="maintenance-support.html">Maintenance &amp; Support</a></div>
+      </div>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="btn btn-primary btn-sm mag">Get a Quote <svg class="i arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+    <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  </div>
+</header>
+<main>
+<section class="simple-hero"><div class="wrap article">
+  <nav class="crumbs"><a href="index.html">Home</a><i>/</i><a href="blog.html">Blog</a><i>/</i><span>Mobile</span></nav>
+  <div class="meta-row" style="margin-bottom:14px"><span class="cat">Mobile</span><span>5 min read</span></div>
+  <h1 id="h1" style="font-size:clamp(30px,4vw,46px)"><span class="ln"><span>Native vs Cross-Platform: Which Mobile Approach Wins?</span></span></h1>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cover article-cover" style="--h:215"><svg class="i" width="90" height="90"><use href="#i-phone"/></svg></div>
+  <article class="article"><p>Both approaches ship great apps. The right one depends on performance needs, budget and timeline.</p><h3>When native makes sense</h3><p>Games, heavy graphics, advanced camera or sensor features and platform-specific polish favour Swift and Kotlin.</p><h3>When cross-platform wins</h3><p>Flutter and React Native let one team deliver iOS and Android together, which cuts cost and time to market for most business apps.</p><h3>A pragmatic path</h3><p>Many teams start cross-platform to validate the idea, then go native only for the features that truly need it.</p><div class="callout"><b>Key takeaway</b>If you are unsure, build the MVP cross-platform and let real usage tell you where native is worth it.</div>
+  <p style="margin-top:34px"><a href="blog-seo-fixes-30-days.html" class="more" style="display:inline-flex;gap:8px;font-weight:700;color:var(--p-600)">Next: 7 SEO Fixes That Move the Needle in 30 Days <svg class="i" width="16" height="16"><use href="#i-right"/></svg></a></p></article></div></section><section style="padding-top:20px"><div class="wrap"><div class="cta">
+      <div><h2>Need Help With Your Project?</h2><p>Our team can turn these ideas into results for your business.</p></div>
+      <a href="contact.html" class="btn btn-white mag">Get a Free Consultation <svg class="i arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+    </div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a href="index.html" class="logo"><svg><use href="#logo"/></svg>HERAMBIX</a>
+        <p>Web Applications &nbsp;|&nbsp; Mobile Applications &nbsp;|&nbsp; Digital Marketing</p>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn"><svg class="i"><use href="#i-in"/></svg></a><a href="#" aria-label="Instagram"><svg class="i"><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="i"><use href="#i-fb"/></svg></a><a href="#" aria-label="YouTube"><svg class="i"><use href="#i-yt"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Quick Links</h5><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+        <li><a href="work.html">Our Work</a></li><li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="web-applications.html">Web Applications</a></li><li><a href="mobile-applications.html">Mobile Applications</a></li><li><a href="digital-marketing.html">Digital Marketing</a></li><li><a href="ui-ux-design.html">UI/UX Design</a></li><li><a href="maintenance-support.html">Maintenance &amp; Support</a></li></ul></div>
+      <div><h5>Contact Us</h5><ul class="f-contact">
+        <li><svg class="i"><use href="#i-mail"/></svg><a href="mailto:hello@herambix.com">hello@herambix.com</a></li>
+        <li><svg class="i"><use href="#i-tel"/></svg><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><svg class="i"><use href="#i-pin"/></svg> Ahmedabad, India</li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>&copy; <span id="yr">2025</span> Herambix. All Rights Reserved.</span>
+      <span><a href="privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp; <a href="terms-of-service.html">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
