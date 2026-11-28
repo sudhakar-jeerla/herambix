@@ -5,6 +5,102 @@
   var root=document.documentElement;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* =====================================
+   HERAMBIX - INDEPENDENT COUNTER ENGINE
+===================================== */
+
+function animateOneCounter(el) {
+
+    if (el.dataset.counterStarted === 'true') return;
+
+    el.dataset.counterStarted = 'true';
+
+    var target = parseInt(el.getAttribute('data-count'), 10);
+
+    if (!Number.isFinite(target)) return;
+
+    // Respect reduced-motion preference
+    if (reduce) {
+        el.textContent = target;
+        return;
+    }
+
+    var duration = 2200;
+    var startTime = null;
+
+    el.textContent = '0';
+
+    function frame(timestamp) {
+
+        if (startTime === null) {
+            startTime = timestamp;
+        }
+
+        var progress = Math.min(
+            (timestamp - startTime) / duration,
+            1
+        );
+
+        var ease = 1 - Math.pow(1 - progress, 4);
+
+        el.textContent = Math.floor(target * ease);
+
+        if (progress < 1) {
+            requestAnimationFrame(frame);
+        } else {
+            el.textContent = target;
+        }
+    }
+
+    requestAnimationFrame(frame);
+}
+
+function countUp(elements) {
+    elements.forEach(animateOneCounter);
+}
+
+/* Start counters when they enter the viewport */
+
+function initCounters() {
+
+    var counters = $$('[data-count]');
+
+    if (!counters.length) return;
+
+    if (reduce) {
+        counters.forEach(animateOneCounter);
+        return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+        countUp(counters);
+        return;
+    }
+
+    var observer = new IntersectionObserver(function(entries) {
+
+        entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+                animateOneCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.2
+    });
+
+    counters.forEach(function(el) {
+        observer.observe(el);
+    });
+}
+
+// Initialize independently of GSAP
+initCounters();
+
+
   /* ================= Vanilla UI (works without GSAP) ================= */
   var yr=$('#yr'); if(yr) yr.textContent=new Date().getFullYear();
 
@@ -93,17 +189,7 @@ function animateFallbackCounter(el) {
 
 function plain(){
     root.classList.remove('js');
-
-    var counters = $$('[data-count]');
-
-    if(reduce){
-        counters.forEach(function(el){
-            el.textContent = el.getAttribute('data-count');
-        });
-        return;
-    }
-
-    countUp(counters);
+    initCounters();
 }
 
   if(!window.gsap||!window.ScrollTrigger||reduce){ plain(); return; }
@@ -161,51 +247,7 @@ function plain(){
     return $$('.w>span',el);
   }
  
-function countUp(els){
-
-    els.forEach(function(el){
-
-        // Prevent duplicate animations
-        if(el.dataset.countStarted === 'true') return;
-
-        el.dataset.countStarted = 'true';
-
-        var end = Number(el.getAttribute('data-count'));
-        var duration = 2200;
-        var startTime = null;
-
-        el.textContent = '0';
-
-        function updateCounter(timestamp){
-
-            if(startTime === null){
-                startTime = timestamp;
-            }
-
-            var progress = Math.min(
-                (timestamp - startTime) / duration,
-                1
-            );
-
-            // Smooth ease-out
-            var eased = 1 - Math.pow(1 - progress, 4);
-
-            var current = Math.floor(end * eased);
-
-            el.textContent = current;
-
-            if(progress < 1){
-                requestAnimationFrame(updateCounter);
-            } else {
-                el.textContent = end;
-            }
-        }
-
-        requestAnimationFrame(updateCounter);
-
-    });
-
-}
+intro.add(function(){ countUp($$('.hero [data-count], .phero [data-count]')) },.9);
 
 
   /* ---------- Hero intro ---------- */
